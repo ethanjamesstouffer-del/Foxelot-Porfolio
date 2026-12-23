@@ -1,3 +1,12 @@
+
+@property --gradient-angle {
+    syntax: "<angle>";/*Makes this a angle propery (0deg, 1turn, 2rad) */
+    initial-value: -45deg;
+    inherits: false; /*Tells if it can allow children to inherit but because the intial value is being set we dont want children to inherit it */
+}
+/* :root {
+    --gradient-angle: 0deg;
+} */
 body {
 	padding-top: 100vh;
     min-height:200vh;
@@ -5,30 +14,33 @@ body {
 @keyframes sticky-parallax-header-move-and-size {
 	from {
 		height: 100vh;
-        background-image:linear-gradient(to bottom right, lightblue, #0b1584);
 	}
 	to {
 		background-position: 50% 100%;
-		/* background-color:#00074e; */
 		height: 30vh;
-        background-image:linear-gradient(to right, lightblue, #0b1584);
-        transition: ease 250ms;
+        --gradient-angle: 90deg;
 	}
 }
-
 #sticky-parallax-header {
 	position: fixed;
 	top: 0;
 
 	animation: sticky-parallax-header-move-and-size linear forwards;
 	animation-timeline: scroll();
-	animation-range: 0vh 90vh;
+	animation-range: 0vh 150vh;
 
-    
+    background: linear-gradient(
+        var(--gradient-angle),
+        #000647,
+        #0f1ca8
+    );
+
     /* background-color:#0b1584; */
     width:100%;
     display:grid;
     place-items:center;
+
+
 
 }
 
@@ -37,29 +49,22 @@ body {
         height:3vw;
     }
     to {
-        
         margin-right:30%;
     }
 }
 @keyframes circle-move-up-in-loop {
-    
     to {
         margin-bottom:10%;
-        
     }
 }
-@keyframes circle-move-right-in-loop {
-    
+@keyframes circle-move-right-in-loop { 
     to {
         margin-left:5%;
-        
     }
 }
 @keyframes circle-move-down-in-loop {
-    
     to {
         margin-top:5%;
-        
     }
 }
 @keyframes circle-smooth-right {
