@@ -1,14 +1,18 @@
+body {
+	padding-top: 100vh;
+    min-height:200vh;
+}
 @keyframes sticky-parallax-header-move-and-size {
 	from {
-		/* background-position: 50% 0; */
 		height: 100vh;
-		/* font-size: calc(4vw + 1em); */
+        background-image:linear-gradient(to bottom right, lightblue, #0b1584);
 	}
 	to {
 		background-position: 50% 100%;
-		background-color:#00074e;
+		/* background-color:#00074e; */
 		height: 30vh;
-		/* font-size: 2em; */
+        background-image:linear-gradient(to right, lightblue, #0b1584);
+        transition: ease 250ms;
 	}
 }
 
@@ -20,14 +24,77 @@
 	animation-timeline: scroll();
 	animation-range: 0vh 90vh;
 
-    /* background-image: url("https://nationalzoo.si.edu/sites/default/files/styles/wide/public/animals/sandcat-001.jpg?h=4a7d1ed4&itok=xEHW2Ogp"); */
-    background-size: cover; /*Makes the whole image cover the entire background without leaving any gaps */
-    background-repeat: no-repeat; /* Background images default repeat so this allows them not to repeat */
-    background-color:#0b1584;
+    
+    /* background-color:#0b1584; */
     width:100%;
+    display:grid;
+    place-items:center;
+
 }
 
-body {
-	padding-top: 100vh;
-    min-height:200vh;
+@keyframes circle-move-and-style {
+    from {
+        height:3vw;
+    }
+    to {
+        
+        margin-right:30%;
+    }
 }
+@keyframes circle-move-up-in-loop {
+    
+    to {
+        margin-bottom:10%;
+        
+    }
+}
+@keyframes circle-move-right-in-loop {
+    
+    to {
+        margin-left:5%;
+        
+    }
+}
+@keyframes circle-move-down-in-loop {
+    
+    to {
+        margin-top:5%;
+        
+    }
+}
+@keyframes circle-smooth-right {
+    to {
+        margin-right:45%;
+        margin-bottom:10%;
+    }
+}
+@keyframes circle-go-to-final-spot {
+    to {
+        margin-top:35vh;
+        margin-right:90%;
+        margin-left:10%;
+        
+
+        height:25vh;
+        width:25vh;
+    }
+}
+#animateCircle {
+    width:3vw;
+    border-radius:60%;
+    background-image:linear-gradient(to top right, lightgrey, white);
+    height:3vw;
+
+    animation-name: circle-move-and-style, circle-move-up-in-loop, circle-move-right-in-loop, circle-move-down-in-loop, circle-smooth-right, circle-go-to-final-spot;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    animation-timeline: scroll(root block);
+    animation-range: 0vh 40vh, 40vh 50vh,50vh 60vh, 60vh 70vh, 70vh 90vh, 90vh 110vh;
+
+    /* animation-timeline:scroll();
+    animation-range: 0vh 90vh;
+
+    animation: circle-move-in-loop 30vh 60vh; */
+
+}
+
